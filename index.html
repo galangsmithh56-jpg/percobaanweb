@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SMK 1 SINDANG - Pembuat web Galang</title>
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Prism.js untuk syntax coding -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* ========= SPLASH / WELCOME SCREEN ========= */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: opacity 0.8s ease, visibility 0.8s;
+            backdrop-filter: blur(2px);
+        }
+        .welcome-content {
+            max-width: 750px;
+            padding: 40px 25px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 64px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .welcome-content h1 {
+            font-size: 3.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966, #FFF9C4, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+        .welcome-sub {
+            font-size: 1.5rem;
+            color: #fef9e6;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+        .welcome-quote {
+            margin: 30px 0;
+            font-size: 1.2rem;
+            color: #FFE5B4;
+            font-style: italic;
+        }
+        .btn-masuk {
+            background: #f97316;
+            border: none;
+            color: white;
+            padding: 14px 48px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            margin-top: 20px;
+            border: 1px solid #ffb347;
+        }
+        .btn-masuk:hover {
+            background: #ea580c;
+            transform: scale(1.05);
+            letter-spacing: 2px;
+        }
+        /* Sembunyikan konten utama awal */
+        .main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.6s;
+        }
+        .main-content.show {
+            display: block;
+            opacity: 1;
+        }
+
+        /* ========= STYLING UTAMA (SAMA KAYAK SEBELUMNYA plus jurusan otomotif, TKJ) ========= */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+        .navbar { background: white; box-shadow: 0 8px 20px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; flex-wrap: wrap; }
+        .logo h1 { font-size: 1.7rem; font-weight: 800; background: linear-gradient(135deg, #0f2b3d, #1e4a76); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo p { font-size: 0.8rem; font-weight: 500; color: #3b82f6; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; font-weight: 600; color: #1e293b; transition: 0.3s; }
+        .nav-links a:hover { color: #3b82f6; }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        
+        .hero { padding: 60px 0 40px; background: linear-gradient(120deg, #eef2ff, #ffffff); }
+        .hero-grid { display: flex; align-items: center; flex-wrap: wrap; gap: 40px; }
+        .hero-text { flex: 1.2; }
+        .hero-text .badge { background: #dbeafe; color: #1e40af; display: inline-block; padding: 6px 14px; border-radius: 40px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; }
+        .hero-text h1 { font-size: 2.5rem; font-weight: 800; }
+        .btn-primary { background: #3b82f6; color: white; padding: 12px 28px; border-radius: 40px; text-decoration: none; font-weight: 600; display: inline-block; box-shadow: 0 4px 10px rgba(59,130,246,0.3); transition: 0.3s; }
+        .btn-primary:hover { background: #2563eb; transform: translateY(-3px); }
+        
+        .section { padding: 70px 0; }
+        .section-title { text-align: center; font-size: 2.2rem; font-weight: 800; margin-bottom: 15px; color: #0f172a; }
+        .section-sub { text-align: center; color: #475569; max-width: 700px; margin: 0 auto 50px auto; }
+        
+        .jurusan-kartu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .kartu-jurusan {
+            background: white;
+            border-radius: 32px;
+            padding: 30px 25px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 12px 24px -10px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+        .kartu-jurusan:hover { transform: translateY(-8px); border-bottom: 4px solid #3b82f6; }
+        .kartu-jurusan i { font-size: 3rem; margin-bottom: 20px; color: #f97316; }
+        .kartu-jurusan h3 { font-size: 1.8rem; margin-bottom: 12px; }
+        
+        .coding-grid { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; margin-top: 30px; }
+        .card-code { background: white; border-radius: 32px; padding: 30px 25px; flex: 1 1 280px; box-shadow: 0 12px 24px -10px rgba(0,0,0,0.08); text-align: center; }
+        .code-tutorial { background: #0f172a; border-radius: 28px; padding: 20px; margin-top: 30px; }
+        .code-header { display: flex; gap: 16px; border-bottom: 1px solid #334155; padding-bottom: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+        .code-tab { background: transparent; border: none; color: #94a3b8; font-weight: 600; padding: 8px 18px; border-radius: 40px; cursor: pointer; }
+        .code-tab.active { background: #3b82f6; color: white; }
+        pre[class*="language-"] { border-radius: 20px; margin: 0; }
+        .code-output { background: #1e293b; border-radius: 20px; padding: 18px; margin-top: 20px; color: #cbd5e1; border-left: 4px solid #3b82f6; }
+        .run-btn { background: #10b981; color: white; padding: 8px 20px; border-radius: 34px; font-weight: 600; margin-top: 15px; cursor: pointer; border: none; }
+        
+        footer { background: #0f172a; color: #cbd5e1; padding: 40px 0 20px; margin-top: 40px; }
+        .credit { text-align: center; margin-top: 15px; font-size: 1rem; color: #facc15; background: #1e293b; padding: 10px; border-radius: 40px; display: inline-block; width: auto; margin-left: auto; margin-right: auto; }
+        .developer-name { font-weight: 800; background: linear-gradient(135deg, #facc15, #ff8c00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        
+        @media (max-width: 800px) {
+            .nav-links { display: none; width: 100%; flex-direction: column; text-align: center; gap: 1rem; padding: 20px 0; }
+            .nav-links.show { display: flex; }
+            .menu-icon { display: block; }
+            .welcome-content h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- WELCOME SCREEN (dengan foto background sekolah) -->
+<div id="welcomeScreen" class="welcome-screen">
+    <div class="welcome-content">
+        <i class="fas fa-school" style="font-size: 4rem; color: #FFD966; margin-bottom: 15px;"></i>
+        <h1>🏫 WELCOME TO SMK 1 SINDANG</h1>
+        <div class="welcome-sub">✨ Halo warga SMK 1 Sindang ✨</div>
+        <div class="welcome-quote">
+            <i class="fas fa-graduation-cap"></i> Selamat datang di web Galang Developer <br>
+            Tempat belajar ngoding, otomotif, TKJ & masa depan gemilang!
+        </div>
+        <button id="masukBtn" class="btn-masuk"><i class="fas fa-arrow-right-to-bracket"></i> MASUK</button>
+    </div>
+</div>
+
+<!-- KONTEN UTAMA SETELAH MASUK -->
+<div id="mainContent" class="main-content">
+    <div class="navbar">
+        <div class="container">
+            <div class="nav-flex">
+                <div class="logo"><h1>SMK 1 SINDANG</h1><p>#NgodingFuture</p></div>
+                <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#jurusan">Jurusan</a></li>
+                    <li><a href="#codinglab">Lab Coding</a></li>
+                    <li><a href="#tutorial">Tutorial</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <section id="home">
+        <div class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-text">
+                        <div class="badge"><i class="fas fa-chalkboard-user"></i> Digital & Skill Center</div>
+                        <h1>Belajar Otomotif, TKJ, RPL <br>dan Ngoding Bersama</h1>
+                        <p>SMK 1 SINDANG unggul di bidang Teknik Kendaraan Ringan, Teknik Komputer Jaringan, serta Rekayasa Perangkat Lunak. Siapkan kariermu dari sekarang!</p>
+                        <a href="#jurusan" class="btn-primary"><i class="fas fa-cogs"></i> Lihat Program Keahlian</a>
+                    </div>
+                    <div style="background: #FFEED9; border-radius: 50px; padding: 20px; text-align: center;">
+                        <i class="fas fa-laptop-code" style="font-size: 5rem; color: #f97316;"></i>
+                        <p style="margin-top: 10px;">Galang Developer Platform</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JURUSAN: OTOMOTIF, TKJ, RPL & lainnya -->
+    <section id="jurusan" class="section" style="background: #f1f5f9;">
+        <div class="container">
+            <h2 class="section-title">📚 Program Keahlian SMK 1 SINDANG</h2>
+            <div class="jurusan-kartu">
+                <div class="kartu-jurusan">
+                    <i class="fas fa-car"></i>
+                    <h3>Teknik Otomotif</h3>
+                    <p>Mekanik kendaraan ringan, diagnosa engine, sistem kelistrikan mobil modern, dan peluang kerja di bengkel resmi.</p>
+                </div>
+                <div class="kartu-jurusan">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>TKJ</h3>
+                    <p>Teknik Komputer Jaringan: instalasi server, jaringan fiber optik, cloud computing, dan keamanan siber dasar.</p>
+                </div>
+                <div class="kartu-jurusan">
+                    <i class="fas fa-code"></i>
+                    <h3>RPL</h3>
+                    <p>Rekayasa Perangkat Lunak: web development, mobile apps, Python, JavaScript, dan database.</p>
+                </div>
+                <div class="kartu-jurusan">
+                    <i class="fas fa-microchip"></i>
+                    <h3>Elektronika Industri</h3>
+                    <p>IoT, mikrokontroler, otomasi industri. Siapkan diri di era industri 4.0.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LAB CODING & PEMBELAJARAN NGODING (Python, JS) -->
+    <section id="codinglab" class="section">
+        <div class="container">
+            <h2 class="section-title">⚙️ Lab Coding: Python & JavaScript</h2>
+            <div class="coding-grid">
+                <div class="card-code"><i class="fab fa-python fa-3x"></i><h3>Python</h3><p>Backend, AI, Data Science. Belajar Flask, Django.</p></div>
+                <div class="card-code"><i class="fab fa-js fa-3x"></i><h3>JavaScript</h3><p>Frontend interaktif, React, Node.js. Jadi Fullstack.</p></div>
+                <div class="card-code"><i class="fas fa-database fa-3x"></i><h3>Database & API</h3><p>MySQL, REST API, integrasi sistem.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TUTORIAL INTERAKTIF JS / PYTHON -->
+    <section id="tutorial" class="section" style="background: #ffffff;">
+        <div class="container">
+            <h2 class="section-title">💻 Praktik Coding Online</h2>
+            <div class="code-tutorial">
+                <div class="code-header">
+                    <button class="code-tab active" id="tabJsBtn">JavaScript <i class="fab fa-js"></i></button>
+                    <button class="code-tab" id="tabPyBtn">Python <i class="fab fa-python"></i></button>
+                </div>
+                <div id="jsPanel">
+                    <pre class="language-javascript"><code id="jsCodeExample">// Selamat datang di coding JS
+let pesan = "Belajar JavaScript di SMK 1 SINDANG!";
+function salam() { return `Halo, ${pesan}`; }
+console.log(salam());
+document.getElementById("jsOutputArea").innerHTML = `<strong>✅ Output:</strong> ${salam()}`;</code></pre>
+                    <button class="run-btn" id="runJsBtn"><i class="fas fa-play"></i> Jalankan JavaScript</button>
+                    <div class="code-output" id="jsOutputArea">➡️ Klik tombol untuk menjalankan kode JS.</div>
+                </div>
+                <div id="pyPanel" style="display: none;">
+                    <pre class="language-python"><code id="pyCodeExample"># Python di SMK 1 SINDANG
+pesan = "Belajar Python untuk Otomotif & TKJ"
+def tampilkan():
+    return f"Info: {pesan}"
+print(tampilkan())</code></pre>
+                    <button class="run-btn" id="runPyBtn"><i class="fas fa-play"></i> Simulasi Python</button>
+                    <div class="code-output" id="pyOutputArea">➡️ Klik simulasi output Python.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid" style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                <div><h3 style="color:white;">SMK 1 SINDANG</h3><p>Jl. Pendidikan No. 45, Sindang</p><p>Email: info@smk1sindang.sch.id</p></div>
+                <div><h4>Ikuti Kami</h4><i class="fab fa-instagram" style="margin-right: 12px;"></i><i class="fab fa-github"></i></div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <div class="credit">
+                    <i class="fas fa-code"></i> <span class="developer-name">Website resmi dibuat oleh Galang Developer</span> <i class="fas fa-heart" style="color:#facc15;"></i> <br>Halo warga SMK 1 Sindang, teruslah berinovasi!
+                </div>
+                <div class="copyright" style="margin-top: 20px;">&copy; 2025 SMK 1 SINDANG — Otomotif | TKJ | RPL | Ngoding</div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // Fitur WELCOME SCREEN dengan tombol MASUK
+    const welcome = document.getElementById('welcomeScreen');
+    const mainContent = document.getElementById('mainContent');
+    const masukBtn = document.getElementById('masukBtn');
+
+    masukBtn.addEventListener('click', () => {
+        welcome.style.opacity = '0';
+        welcome.style.visibility = 'hidden';
+        setTimeout(() => {
+            welcome.style.display = 'none';
+            mainContent.classList.add('show');
+            document.body.style.overflow = 'auto';
+            // refresh Prism
+            Prism.highlightAll();
+        }, 500);
+    });
+
+    // Toggle mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinksMenu = document.getElementById('navLinks');
+    if(menuToggle) {
+        menuToggle.addEventListener('click', () => navLinksMenu.classList.toggle('show'));
+    }
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinksMenu.classList.remove('show')));
+
+    // TAB JAVASCRIPT / PYTHON
+    const tabJs = document.getElementById('tabJsBtn'), tabPy = document.getElementById('tabPyBtn');
+    const panelJs = document.getElementById('jsPanel'), panelPy = document.getElementById('pyPanel');
+    function setActiveTab(active) {
+        if(active === 'js') {
+            tabJs.classList.add('active'); tabPy.classList.remove('active');
+            panelJs.style.display = 'block'; panelPy.style.display = 'none';
+            Prism.highlightAllUnder(panelJs);
+        } else {
+            tabPy.classList.add('active'); tabJs.classList.remove('active');
+            panelJs.style.display = 'none'; panelPy.style.display = 'block';
+            Prism.highlightAllUnder(panelPy);
+        }
+    }
+    tabJs.addEventListener('click', () => setActiveTab('js'));
+    tabPy.addEventListener('click', () => setActiveTab('py'));
+
+    // RUN JS
+    const runJs = document.getElementById('runJsBtn');
+    const jsOutput = document.getElementById('jsOutputArea');
+    runJs.addEventListener('click', () => {
+        try {
+            let code = document.getElementById('jsCodeExample').innerText;
+            let originalLog = console.log, output = '';
+            console.log = (...args) => { output += args.map(String).join(' ') + '\n'; originalLog(...args); };
+            new Function(code)();
+            console.log = originalLog;
+            jsOutput.innerHTML = `<strong>📟 Console Output:</strong><br><pre style="background:#0f172a; padding:8px; border-radius:12px;">${output || 'Kode berhasil dijalankan ✅'}</pre>`;
+        } catch(e) { jsOutput.innerHTML = `<span style="color:#f87171;">Error: ${e.message}</span>`; }
+    });
+
+    // SIMULASI PYTHON
+    const runPy = document.getElementById('runPyBtn');
+    const pyOut = document.getElementById('pyOutputArea');
+    runPy.addEventListener('click', () => {
+        pyOut.innerHTML = `<strong>🐍 Simulasi Python:</strong><br><pre style="background:#0f172a; padding:12px; border-radius:16px;">Info: Belajar Python untuk Otomotif & TKJ ✅</pre><p style="font-size:0.8rem;">✨ Praktik langsung di laptop: python3 file.py</p>`;
+    });
+
+    setActiveTab('js');
+    document.body.style.overflow = 'hidden'; // saat welcome screen aktif, scroll disembunyikan
+    // ketika main tampil, overflow akan normal
+</script>
+</body>
+</html>
